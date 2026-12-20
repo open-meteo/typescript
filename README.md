@@ -110,6 +110,7 @@ This package only exposes one function to fetch weather data and decode the Flat
  * @param {number} [retries=3] Number of retries in case of an server error
  * @param {number} [backoffFactor=0.2] Exponential backoff factor to increase wait time after each retry
  * @param {number} [backoffMax=2] Maximum wait time between retries
+ * @param {RequestInit} [fetchOptions={}] Options passed to fetch on each attempt, such as headers or an AbortSignal
  * @returns {Promise<WeatherApiResponse[]>}
  */
 async function fetchWeatherApi(
@@ -117,7 +118,8 @@ async function fetchWeatherApi(
   params: any,
   retries = 3,
   backoffFactor = 0.2,
-  backoffMax = 2
+  backoffMax = 2,
+  fetchOptions: RequestInit = {}
 ): Promise<WeatherApiResponse[]> {
 }
 ```
